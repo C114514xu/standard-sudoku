@@ -1,0 +1,743 @@
+/* ===========================
+   标准数独 - 样式表
+   响应式 + 深色/浅色主题
+   =========================== */
+
+/* ------ CSS 变量（浅色主题默认）------ */
+:root {
+  --bg: #f0f2f5;
+  --card-bg: #ffffff;
+  --text: #1a1a2e;
+  --text-secondary: #666;
+  --border: #d0d5dd;
+  --cell-bg: #ffffff;
+  --cell-fixed: #1a1a2e;
+  --cell-user: #2563eb;
+  --cell-error: #dc2626;
+  --cell-selected: #bfdbfe;
+  --cell-related: #e8f0fe;
+  --cell-same-num: #c7d2fe;
+  --box-border: #1e293b;
+  --btn-bg: #ffffff;
+  --btn-text: #1a1a2e;
+  --btn-hover: #f1f5f9;
+  --btn-active: #2563eb;
+  --btn-active-text: #ffffff;
+  --btn-num-bg: #f8fafc;
+  --btn-num-hover: #e2e8f0;
+  --btn-note-active: #f59e0b;
+  --btn-erase: #ef4444;
+  --btn-erase-hover: #dc2626;
+  --btn-hint: #10b981;
+  --btn-hint-hover: #059669;
+  --modal-overlay: rgba(0, 0, 0, 0.5);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+  --transition: 0.2s ease;
+}
+
+/* ------ 深色主题 ------ */
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --card-bg: #1e293b;
+  --text: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --border: #334155;
+  --cell-bg: #1e293b;
+  --cell-fixed: #e2e8f0;
+  --cell-user: #60a5fa;
+  --cell-error: #f87171;
+  --cell-selected: #1e3a5f;
+  --cell-related: #1a2744;
+  --cell-same-num: #312e81;
+  --box-border: #64748b;
+  --btn-bg: #334155;
+  --btn-text: #e2e8f0;
+  --btn-hover: #475569;
+  --btn-active: #3b82f6;
+  --btn-active-text: #ffffff;
+  --btn-num-bg: #1e293b;
+  --btn-num-hover: #334155;
+  --btn-note-active: #f59e0b;
+  --btn-erase: #ef4444;
+  --btn-erase-hover: #dc2626;
+  --btn-hint: #10b981;
+  --btn-hint-hover: #059669;
+  --modal-overlay: rgba(0, 0, 0, 0.7);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ------ 全局重置 ------ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ------ 主容器 ------ */
+.app-container {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ------ 顶部栏 ------ */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0 16px;
+  gap: 12px;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.header-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+.icon-btn:hover {
+  background: var(--btn-hover);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* ------ 游戏信息栏 ------ */
+.game-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.game-info .label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.game-info .value {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.difficulty-badge {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.difficulty-badge.easy { background: #d1fae5; color: #065f46; }
+.difficulty-badge.medium { background: #fef3c7; color: #92400e; }
+.difficulty-badge.hard { background: #fee2e2; color: #991b1b; }
+.difficulty-badge.expert { background: #ede9fe; color: #5b21b6; }
+
+[data-theme="dark"] .difficulty-badge.easy { background: #064e3b; color: #6ee7b7; }
+[data-theme="dark"] .difficulty-badge.medium { background: #78350f; color: #fcd34d; }
+[data-theme="dark"] .difficulty-badge.hard { background: #7f1d1d; color: #fca5a5; }
+[data-theme="dark"] .difficulty-badge.expert { background: #4c1d95; color: #c4b5fd; }
+
+/* ------ 数独棋盘 ------ */
+.board-wrapper {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1;
+  border: 2.5px solid var(--box-border);
+  border-radius: 4px;
+  gap: 0;
+}
+
+.cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--cell-bg);
+  border: 0.5px solid var(--border);
+  transition: background 0.1s;
+  user-select: none;
+  position: relative;
+}
+
+.cell:hover {
+  background: var(--cell-related);
+}
+
+.cell.fixed {
+  color: var(--cell-fixed);
+}
+
+.cell.user {
+  color: var(--cell-user);
+}
+
+.cell.error {
+  color: var(--cell-error) !important;
+  background: #fef2f2 !important;
+}
+
+[data-theme="dark"] .cell.error {
+  background: #3b1010 !important;
+}
+
+.cell.selected {
+  background: var(--cell-selected) !important;
+  box-shadow: inset 0 0 0 2px var(--btn-active);
+  z-index: 1;
+}
+
+.cell.related {
+  background: var(--cell-related);
+}
+
+.cell.same-num {
+  background: var(--cell-same-num);
+}
+
+/* 3x3 宫格粗线 */
+.cell.box-right {
+  border-right: 2.5px solid var(--box-border);
+}
+
+.cell.box-bottom {
+  border-bottom: 2.5px solid var(--box-border);
+}
+
+/* 笔记/铅笔标记 */
+.cell .notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  padding: 1px;
+}
+
+.cell .notes span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.45em;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1;
+}
+
+/* ------ 控制按钮栏 ------ */
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.control-btn {
+  flex: 1;
+  min-width: 60px;
+  padding: 10px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: all var(--transition);
+}
+
+.control-btn:hover {
+  background: var(--btn-hover);
+}
+
+.control-btn:active {
+  transform: scale(0.96);
+}
+
+.control-btn .icon {
+  font-size: 1.2rem;
+}
+
+.control-btn.active {
+  background: var(--btn-note-active);
+  color: #fff;
+  border-color: var(--btn-note-active);
+}
+
+.control-btn.hint-btn {
+  background: var(--btn-hint);
+  color: #fff;
+  border-color: var(--btn-hint);
+}
+
+.control-btn.hint-btn:hover {
+  background: var(--btn-hint-hover);
+}
+
+.control-btn.erase-btn {
+  color: var(--btn-erase);
+  border-color: var(--btn-erase);
+}
+
+.control-btn.erase-btn:hover {
+  background: var(--btn-erase);
+  color: #fff;
+}
+
+/* ------ 数字键盘 ------ */
+.num-pad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.num-btn {
+  aspect-ratio: 1;
+  max-height: 56px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--btn-num-bg);
+  color: var(--cell-fixed);
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+.num-btn:hover {
+  background: var(--btn-num-hover);
+  border-color: var(--btn-active);
+}
+
+.num-btn:active {
+  transform: scale(0.92);
+  background: var(--btn-active);
+  color: var(--btn-active-text);
+}
+
+.num-btn.used {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* ------ 弹窗/模态框 ------ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--modal-overlay);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.25s ease;
+}
+
+.modal h2 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.modal p {
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.modal-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.modal-btn.primary {
+  background: var(--btn-active);
+  color: #fff;
+}
+
+.modal-btn.primary:hover {
+  filter: brightness(1.1);
+}
+
+.modal-btn.secondary {
+  background: var(--btn-num-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--border);
+}
+
+.modal-btn.secondary:hover {
+  background: var(--btn-hover);
+}
+
+/* 难度选择网格 */
+.difficulty-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.diff-option {
+  padding: 16px 12px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  background: var(--btn-num-bg);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: center;
+}
+
+.diff-option:hover {
+  border-color: var(--btn-active);
+  background: var(--cell-related);
+}
+
+.diff-option.selected {
+  border-color: var(--btn-active);
+  background: var(--cell-selected);
+}
+
+.diff-option .diff-icon {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.diff-option .diff-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.diff-option .diff-count {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+/* 战绩统计 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.stat-card {
+  background: var(--btn-num-bg);
+  border-radius: var(--radius-sm);
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.stat-card .stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--btn-active);
+}
+
+.stat-card .stat-label {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.stat-card.best-time .stat-value {
+  font-size: 1.1rem;
+  font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+}
+
+/* ------ 完成动画 ------ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes celebration {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.celebration .board-wrapper {
+  animation: celebration 0.5s ease-in-out 3;
+}
+
+/* ------ 暂停覆盖层 ------ */
+.pause-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+}
+
+.pause-overlay .pause-text {
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* ------ Toast ------ */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--bg);
+  padding: 10px 24px;
+  border-radius: 24px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 200;
+  animation: slideUp 0.3s ease;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .toast {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* ------ 题库选择器 ------ */
+.modal-selector {
+  max-width: 520px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.tab-nav {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  background: var(--btn-num-bg);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 8px 4px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+}
+
+.tab-btn.active {
+  background: var(--btn-active);
+  color: #fff;
+}
+
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.puzzle-item {
+  aspect-ratio: 1;
+  border-radius: var(--radius-xs);
+  border: 2px solid var(--border);
+  background: var(--btn-num-bg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  transition: all var(--transition);
+  position: relative;
+}
+
+.puzzle-item:hover {
+  border-color: var(--btn-active);
+  background: var(--cell-related);
+  transform: scale(1.05);
+}
+
+.puzzle-item.selected {
+  border-color: var(--btn-active);
+  background: var(--cell-selected);
+  color: var(--btn-active);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.puzzle-item.completed {
+  border-color: var(--btn-hint);
+  background: #d1fae5;
+  color: #065f46;
+}
+
+[data-theme="dark"] .puzzle-item.completed {
+  background: #064e3b;
+  color: #6ee7b7;
+}
+
+.puzzle-item .completed-badge {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font-size: 0.55rem;
+}
+
+/* ------ 响应式 ------ */
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 1.2rem;
+  }
+
+  .game-info {
+    padding: 8px 12px;
+  }
+
+  .game-info .value {
+    font-size: 0.95rem;
+  }
+
+  .controls {
+    gap: 4px;
+  }
+
+  .control-btn {
+    font-size: 0.7rem;
+    padding: 8px 4px;
+  }
+
+  .num-pad {
+    gap: 4px;
+  }
+
+  .num-btn {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 375px) {
+  body {
+    padding: 8px;
+  }
+
+  .board-wrapper {
+    padding: 6px;
+  }
+}
